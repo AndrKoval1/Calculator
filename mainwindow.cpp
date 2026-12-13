@@ -14,7 +14,6 @@ MainWindow::MainWindow(QWidget *parent)
     ui->textBrowser_2->setAlignment(Qt::AlignRight);
     ui->textBrowser->setAlignment(Qt::AlignRight);
 
-    // Цифры 0-9
     QPushButton *numButtons[10] = {
         ui->Number_0, ui->Number_1, ui->Number_2, ui->Number_3, ui->Number_4,
         ui->Number_5, ui->Number_6, ui->Number_7, ui->Number_8, ui->Number_9
@@ -23,13 +22,11 @@ MainWindow::MainWindow(QWidget *parent)
         connect(numButtons[i], &QPushButton::clicked, this, &MainWindow::digitPressed);
     }
 
-    // Основные операции
     connect(ui->Button_Plus,  &QPushButton::clicked, this, &MainWindow::operationPressed); // +
     connect(ui->Button_Minus, &QPushButton::clicked, this, &MainWindow::operationPressed); // -
     connect(ui->Button_Proz,  &QPushButton::clicked, this, &MainWindow::operationPressed); // *
     connect(ui->Button_Del,   &QPushButton::clicked, this, &MainWindow::operationPressed); // /
 
-    // Вспомогательные кнопки
     connect(ui->Button_Desat,      &QPushButton::clicked, this, &MainWindow::dotPressed);    // .
     connect(ui->Button_plus_minus, &QPushButton::clicked, this, &MainWindow::signPressed);   // +/-
     connect(ui->Button_SQRT,       &QPushButton::clicked, this, &MainWindow::sqrtPressed);   // SQRT
